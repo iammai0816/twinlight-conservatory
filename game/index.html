@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Conservatory — a spot-the-difference hunt</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twinlight Conservatory</h1>
+        <p id="scene-line">Six twin pictures. Ten quiet lies in each.</p>
+      </div>
+    </div>
+    <div class="stats" role="group" aria-label="Game status">
+      <div class="stat big"><label>Left to find</label><strong id="stat-left">–</strong></div>
+      <div class="stat"><label>Found</label><strong id="stat-found">0</strong></div>
+      <div class="stat"><label>Time</label><strong id="stat-time">–</strong></div>
+      <div class="stat"><label>Score</label><strong id="stat-score">0</strong></div>
+      <div class="stat"><label>Streak</label><strong id="stat-streak">×1</strong></div>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-hint" type="button">Hint <span id="hint-count"></span></button>
+      <button id="btn-lens" type="button" aria-pressed="false">Lens</button>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-sound" type="button" aria-pressed="true">Sound</button>
+    </div>
+  </header>
+
+  <div id="progress" aria-label="Campaign progress"></div>
+  <div id="timerbar"><div id="timerfill"></div></div>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="tag">Original</span><span class="panel-name" id="name-left"></span></figcaption>
+      <div class="panel" id="panel-left">
+        <canvas id="canvas-left" width="640" height="480"></canvas>
+        <canvas class="overlay" id="overlay-left" width="640" height="480"></canvas>
+      </div>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="tag alt">Twin</span><span class="panel-name" id="name-right"></span></figcaption>
+      <div class="panel" id="panel-right">
+        <canvas id="canvas-right" width="640" height="480"></canvas>
+        <canvas class="overlay" id="overlay-right" width="640" height="480"></canvas>
+      </div>
+    </figure>
+    <div id="lens" hidden><canvas id="lens-canvas" width="220" height="220"></canvas></div>
+  </main>
+
+  <footer id="bar">
+    <p id="message" role="status" aria-live="polite">Click a difference in either picture. Wrong taps cost time.</p>
+    <p class="keys">Mouse: click to mark · Arrows/WASD + Enter: keyboard reticle · H hint · L lens · P pause · R restart scene</p>
+  </footer>
+
+  <div id="screen" hidden>
+    <div class="card" id="card"></div>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/game.js"></script>
+</body>
+</html>
