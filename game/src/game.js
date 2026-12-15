@@ -218,7 +218,11 @@ function markAt(x, y, side) {
     void panel.offsetWidth;
     panel.classList.add('shake');
     playWrong();
-    setMessage(`Nothing there — minus ${penalty} seconds. The twin keeps its secret.`, 'bad');
+    const nearest = Math.min(...state.activeDiffs
+      .filter((d) => !state.found.has(d.id))
+      .map((d) => Math.hypot(x - d.x, y - d.y)));
+    const warmth = nearest < 95 ? ' But you are warm — one hides nearby.' : '';
+    setMessage(`Nothing there — minus ${penalty} seconds.${warmth}`, 'bad');
     if (state.timeLeft <= 0) finishScene(false);
   }
   updateHud();
